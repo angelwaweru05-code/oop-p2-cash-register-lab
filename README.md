@@ -106,6 +106,35 @@ Best Practice documentation steps:
 * Remove unnecessary/commented out code
 * If needed, update git ignore to remove sensitive data
 
+## Usage
+
+The finished `CashRegister` class lives in `lib/cash_register.py`. Create a register with an optional discount percentage, add items, apply the discount, and void the last transaction:
+
+```python
+from cash_register import CashRegister
+
+register = CashRegister(20)          # 20% discount
+register.add_item("macbook air", 1000)
+register.apply_discount()
+# After the discount, the total comes to $800.
+
+register.add_item("apple", 0.99, 2)  # price, quantity
+register.void_last_transaction()
+print(register.total)                # 800.0
+```
+
+### Behavior
+
+- `CashRegister(discount=0)` stores `discount`, `total` (0), `items` (`[]`), and `previous_transactions` (`[]`).
+- The `discount` property accepts integers from 0 to 100; any other value prints `Not valid discount`.
+- `add_item(item, price, quantity=1)` increases `total`, repeats the item in `items` once per unit, and records the transaction.
+- `apply_discount()` takes the discount percentage off `total` and prints the new total.
+- `void_last_transaction()` removes the most recent transaction and corrects `total` and `items`.
+
+### Completed work
+
+![Cash register tests passing](docs/cash-register-tests.png)
+
 ## Save your work and push to GitHub
 
 Before you submit your solution, you need to save your progress with git.
